@@ -9,7 +9,7 @@ window.CUANIN_CONFIG = {
   /* URL Web App Google Apps Script (diakhiri /exec).
      Kosongkan ('') untuk menjalankan aplikasi dalam MODE DEMO
      (data tersimpan di browser / localStorage). */
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbwprOeT6RnKb8arj5b-UtyOkjDHogVuwh3HWHvK47pqn5088BVQwPyvgPPRcdnYb4m3dw/exec',
 
   /* Opsional: samakan dengan Script Property "API_KEY" di Apps Script.
      Kosongkan jika tidak memakai kunci. */
