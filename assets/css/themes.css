@@ -1,0 +1,502 @@
+/* ============================================================
+   TEMA UNDANGAN — cover & ornamen (dipakai kartu tema, pratinjau,
+   dan halaman undangan). Ukuran memakai em agar ikut skala.
+   ============================================================ */
+
+/* Font-size memakai cqw dari WRAPPER (mis. .theme-card__thumb / .phone__screen)
+   yang diberi container-type: inline-size lewat aturan di bawah. */
+.tcover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  font-size: 13px;
+  font-size: 4.8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.1em 1.3em 4.2em;
+  background: var(--bg, #f3f6ef);
+  color: var(--ink, #233329);
+  font-family: var(--f-body, 'Jost', sans-serif);
+  line-height: 1.4;
+  text-align: center;
+  user-select: none;
+}
+.tcover--full {
+  container-type: normal;
+  font-size: clamp(15px, 2.05vw, 24px);
+  aspect-ratio: auto;
+  height: 100%;
+  width: 100%;
+  padding: 2.6em 2.6em 5.6em;
+}
+
+/* Pembungkus yang menjadikan dirinya acuan ukuran (cqw) bagi cover di dalamnya */
+.tc-box, .theme-card__thumb, .mini-shop__card > a, .phone__screen { container-type: inline-size; }
+.mini-shop__card > a { display: block; }
+/* Layar ponsel tinggi & sempit: perbesar sedikit agar cover lebih memenuhi layar */
+.phone__screen .tcover { font-size: 5.4cqw; }
+
+/* ---------- Latar ---------- */
+.tcover .tc-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+    radial-gradient(110% 70% at 50% 100%, color-mix(in srgb, var(--accent2) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+
+/* ---------- Ornamen sudut ---------- */
+.tc-orn {
+  position: absolute; z-index: 1; width: 7.2em; height: 7.2em;
+  color: var(--accent); opacity: .9; pointer-events: none;
+}
+.tc-orn svg { width: 100%; height: 100%; display: block; }
+.tc-orn--tl { top: -.5em; left: -.5em; }
+.tc-orn--tr { top: -.5em; right: -.5em; transform: scaleX(-1); }
+.tc-orn--bl { bottom: -.5em; left: -.5em; transform: scaleY(-1); }
+.tc-orn--br { bottom: -.5em; right: -.5em; transform: scale(-1, -1); }
+.tcover--full .tc-orn { width: 9.5em; height: 9.5em; }
+
+/* ---------- Bingkai teks utama ---------- */
+.tc-frame {
+  position: relative; z-index: 2;
+  width: 74%;
+  padding: 2.3em 1.2em 2em;
+  display: flex; flex-direction: column; align-items: center; gap: .55em;
+}
+.tcover--full .tc-frame { max-width: 27em; padding: 2.6em 1.4em 2.3em; }
+
+.tc-eyebrow {
+  font-family: var(--f-body);
+  font-size: .56em; font-weight: 500;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--accent);
+  margin-right: -.3em;
+}
+.tc-names {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 2.05em;
+  line-height: 1.04;
+  letter-spacing: .01em;
+  color: var(--ink);
+  display: flex; flex-direction: column; align-items: center;
+  text-wrap: balance;
+}
+.tc-names em {
+  font-family: var(--f-script);
+  font-style: normal; font-weight: 400;
+  font-size: 1.12em; line-height: .92;
+  color: var(--accent);
+  margin: -.06em 0;
+}
+.tc-date {
+  font-size: .58em; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); font-weight: 500;
+}
+.tc-date--num { display: none; }
+
+/* ---------- Kotak tamu ---------- */
+.tc-guest {
+  position: absolute; z-index: 6; left: 1em; right: 1em; bottom: 1.25em;
+  display: flex; flex-direction: column; align-items: center; gap: .3em;
+  padding: .7em 1em .75em;
+  border-radius: .9em;
+  background: color-mix(in srgb, var(--card) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  max-width: 28em; margin-inline: auto;
+}
+.tc-guest-lbl { font-size: .5em; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tc-guest-name {
+  font-family: var(--f-display); font-size: .98em; font-weight: 600; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%;
+}
+.tcover--full .tc-guest { bottom: 1.15em; }
+
+/* ============================================================
+   VARIAN COVER
+   ============================================================ */
+
+/* --- Lengkung (arch) --- */
+.tc--arch .tc-frame {
+  border: .1em solid color-mix(in srgb, var(--accent) 58%, transparent);
+  border-radius: 46% 46% .9em .9em / 24% 24% .9em .9em;
+  padding-top: 2.8em;
+}
+.tc--arch .tc-frame::before {
+  content: ''; position: absolute; inset: .42em;
+  border: .07em solid color-mix(in srgb, var(--accent2) 70%, transparent);
+  border-radius: 46% 46% .7em .7em / 24% 24% .7em .7em;
+  pointer-events: none;
+}
+
+/* --- Tirai (tirai-tulip) --- */
+.tc-tirai {
+  position: absolute; top: 0; bottom: 0; width: 24%; z-index: 3; pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    var(--accent) 0 .8em,
+    color-mix(in srgb, var(--accent) 74%, #000) .8em 1.45em,
+    color-mix(in srgb, var(--accent) 86%, #fff) 1.45em 1.9em);
+  box-shadow: 0 .2em 1.2em rgba(0, 0, 0, .18);
+  transition: transform 1.1s cubic-bezier(.72, 0, .2, 1);
+}
+.tc-tirai--l { left: 0; border-radius: 0 0 80% 0 / 0 0 12% 0; }
+.tc-tirai--r { right: 0; border-radius: 0 0 0 80% / 0 0 0 12%; }
+.tc-tie {
+  position: absolute; z-index: 4; top: 58%; width: 25%; height: 1em; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 70%, #fff), var(--accent2) 45%, color-mix(in srgb, var(--accent2) 70%, #000));
+  box-shadow: 0 .15em .4em rgba(0, 0, 0, .2);
+  transition: transform 1.1s cubic-bezier(.72, 0, .2, 1);
+}
+.tc-tie--l { left: -1%; border-radius: 0 999px 999px 0; }
+.tc-tie--r { right: -1%; border-radius: 999px 0 0 999px; }
+.tcover.is-open .tc-tirai--l, .tcover.is-open .tc-tie--l { transform: translateX(-105%); }
+.tcover.is-open .tc-tirai--r, .tcover.is-open .tc-tie--r { transform: translateX(105%); }
+.tc--tirai .tc-frame::before {
+  content: ''; position: absolute; left: 50%; top: 0; width: 1.2em; height: 1.2em;
+  transform: translate(-50%, -52%) rotate(45deg);
+  background: var(--accent2); border-radius: .2em;
+  box-shadow: 0 0 0 .22em color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+/* --- Gerbang (gerbang-terakota, adat) --- */
+.tc-gate {
+  position: absolute; bottom: 0; width: 36%; height: 34%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 70%, #000));
+  filter: drop-shadow(0 -.1em .5em color-mix(in srgb, var(--accent) 30%, transparent));
+}
+.tc-gate--l { left: 0; clip-path: polygon(0 100%, 0 62%, 12% 62%, 12% 48%, 24% 48%, 24% 35%, 37% 35%, 37% 23%, 50% 12%, 56% 100%); }
+.tc-gate--r { right: 0; clip-path: polygon(100% 100%, 100% 62%, 88% 62%, 88% 48%, 76% 48%, 76% 35%, 63% 35%, 63% 23%, 50% 12%, 44% 100%); }
+.tc-gate::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 1.1em, color-mix(in srgb, var(--accent2) 55%, transparent) 1.1em 1.22em);
+  opacity: .7;
+}
+.tc-gate-top {
+  position: absolute; left: 50%; top: 8%; width: 2.1em; height: 2.1em; z-index: 2;
+  transform: translateX(-50%) rotate(45deg);
+  border: .12em solid var(--accent2); pointer-events: none;
+}
+.tc-gate-top::before {
+  content: ''; position: absolute; inset: .38em; background: var(--accent2); opacity: .85;
+}
+.tc--gerbang .tc-frame { width: 72%; padding-bottom: 2.6em; }
+.tc--gerbang .tc-frame::before {
+  content: ''; position: absolute; left: 15%; right: 15%; top: 0; height: .08em;
+  background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+}
+.tc--gerbang .tc-eyebrow { color: var(--accent2); }
+
+/* --- Kaca patri --- */
+.tc-rays {
+  position: absolute; inset: -25%; z-index: 0; pointer-events: none; opacity: .85;
+  background: conic-gradient(from 190deg at 50% 34%,
+    transparent 0 6%,
+    color-mix(in srgb, var(--accent2) 34%, transparent) 6% 10%, transparent 10% 19%,
+    color-mix(in srgb, #6ea8ff 26%, transparent) 19% 24%, transparent 24% 34%,
+    color-mix(in srgb, var(--accent) 34%, transparent) 34% 39%, transparent 39% 50%,
+    color-mix(in srgb, #d86a9a 24%, transparent) 50% 55%, transparent 55% 66%,
+    color-mix(in srgb, var(--accent2) 26%, transparent) 66% 71%, transparent 71% 82%,
+    color-mix(in srgb, #5fd0b0 22%, transparent) 82% 87%, transparent 87% 100%);
+  filter: blur(.35em);
+}
+.tc-glass {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(60% 45% at 50% 30%, color-mix(in srgb, #fff 16%, transparent), transparent 70%);
+}
+.tc--kaca .tc-frame {
+  border: .12em solid var(--accent);
+  border-radius: 46% 46% .8em .8em / 24% 24% .8em .8em;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  -webkit-backdrop-filter: blur(.3em); backdrop-filter: blur(.3em);
+  box-shadow: 0 0 0 .3em color-mix(in srgb, var(--accent) 16%, transparent), 0 0 2.2em color-mix(in srgb, var(--accent2) 30%, transparent);
+  padding-top: 2.8em;
+}
+.tc--kaca .tc-frame::before {
+  content: ''; position: absolute; inset: .4em;
+  border: .07em solid color-mix(in srgb, var(--accent2) 75%, transparent);
+  border-radius: 46% 46% .6em .6em / 24% 24% .6em .6em;
+}
+.tc--kaca .tc-names { color: #fff; text-shadow: 0 0 .9em color-mix(in srgb, var(--accent2) 60%, transparent); }
+
+/* --- Relief mutiara --- */
+.tc--relief .tc-frame {
+  width: 76%;
+  border-radius: 1.1em;
+  padding: 2.6em 1.4em 2.4em;
+  border: .1em solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background:
+    radial-gradient(circle at .55em .55em, #fff 0 .2em, var(--accent2) .21em .34em, transparent .35em) 0 0 / 1.25em 1.25em,
+    color-mix(in srgb, var(--card) 88%, transparent);
+  box-shadow: 0 0 0 .34em color-mix(in srgb, var(--accent2) 26%, transparent), inset 0 0 0 .34em color-mix(in srgb, var(--bg) 92%, transparent), inset 0 0 0 .44em color-mix(in srgb, var(--accent2) 55%, transparent), 0 1em 2.4em color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.tc--relief .tc-frame::before {
+  content: ''; position: absolute; inset: .7em;
+  border: .07em dashed color-mix(in srgb, var(--accent2) 70%, transparent);
+  border-radius: .6em; pointer-events: none;
+}
+
+/* --- Sakura (kelopak jatuh) --- */
+.tc-petal {
+  position: absolute; z-index: 1; top: -8%; left: var(--x);
+  width: .64em; height: .52em; pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 72%, #fff);
+  border-radius: 82% 6% 82% 6%;
+  opacity: .85;
+  animation: tcPetal var(--dur, 8s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  transform: scale(var(--s, 1));
+}
+@keyframes tcPetal {
+  0%   { transform: translate3d(0, -2em, 0) rotate(0deg) scale(var(--s, 1)); opacity: 0; }
+  12%  { opacity: .9; }
+  100% { transform: translate3d(2.2em, 58em, 0) rotate(320deg) scale(var(--s, 1)); opacity: .25; }
+}
+.tc--sakura .tc-frame { width: 72%; }
+.tc--sakura .tc-eyebrow { color: var(--accent); }
+.tc--sakura .tc-date { color: var(--muted); }
+
+/* --- Lentera malam --- */
+.tc-stars {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 78% 14%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 64% 44%, #ffe9c2 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 30% 60%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 72%, #fff 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 8% 82%, #ffe9c2 50%, transparent 52%);
+  opacity: .7;
+}
+.tc-lantern {
+  position: absolute; z-index: 1; pointer-events: none;
+  left: var(--x); top: var(--y);
+  width: 1.5em; height: 2em;
+  transform-origin: 50% -130%;
+  transform: scale(var(--s, 1));
+  animation: tcSwing 4.5s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.tc-lantern::before {
+  content: ''; position: absolute; left: 50%; bottom: 100%; width: .07em; height: 160%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 65%, transparent));
+}
+.tc-lantern::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(52% 46% at 50% 44%, #fff6cf 0%, var(--accent) 46%, color-mix(in srgb, var(--accent) 55%, #000) 100%);
+  border-radius: 38% 38% 46% 46%;
+  box-shadow: 0 0 1.5em .45em color-mix(in srgb, var(--accent) 52%, transparent);
+}
+@keyframes tcSwing { from { transform: rotate(-5deg) scale(var(--s, 1)); } to { transform: rotate(5deg) scale(var(--s, 1)); } }
+.tc--lentera .tc-frame {
+  width: 72%;
+  border: .08em solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px 999px 1em 1em / 30% 30% 1em 1em;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  padding-top: 2.7em;
+  box-shadow: 0 0 2.6em color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* --- Tropis --- */
+.tc--tropis .tc-frame {
+  width: 72%; padding-bottom: 1.9em;
+  border-bottom: .1em solid color-mix(in srgb, var(--accent2) 80%, transparent);
+}
+.tc--tropis .tc-frame::after {
+  content: ''; position: absolute; left: 28%; right: 28%; bottom: -.14em; height: .2em;
+  background: var(--accent2); border-radius: 999px;
+}
+.tc--tropis .tc-frame::before {
+  content: ''; position: absolute; left: 28%; right: 28%; top: 0; height: .08em;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.tc--tropis .tc-orn { width: 8.4em; height: 8.4em; opacity: .85; }
+
+/* ============================================================
+   VARIAN KARTU (polaroid / film / ticket / vinyl)
+   ============================================================ */
+.tc--kartu .tc-guest {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+}
+.tc--kartu .tc-guest-lbl { color: var(--muted); }
+.tc--kartu .tc-guest-name { color: var(--ink); }
+
+/* Polaroid */
+.tc-fl--polaroid .tc-frame {
+  width: 72%;
+  background: #fffdf8;
+  color: #26221d;
+  border-radius: .35em;
+  padding: 1.1em 1.1em 2.1em;
+  transform: rotate(-2.4deg);
+  box-shadow: 0 1.4em 2.6em rgba(38, 34, 29, .28), 0 .2em .4em rgba(38, 34, 29, .12);
+  gap: .5em;
+}
+.tc-fl--polaroid .tc-frame::before {
+  content: ''; display: block; width: 100%; height: 7.4em; margin-bottom: .5em; border-radius: .15em;
+  background:
+    radial-gradient(circle at 72% 30%, #ffe9b8 0 1.05em, transparent 1.1em),
+    linear-gradient(160deg, transparent 46%, rgba(255, 253, 248, .55) 46% 52%, transparent 52%),
+    linear-gradient(200deg, transparent 52%, #f3b98a 52% 70%, #e08d6c 70% 82%, #c96a58 82%);
+  background-color: #f7c9a3;
+  box-shadow: inset 0 0 0 .12em rgba(38, 34, 29, .08);
+}
+.tc-fl--polaroid .tc-eyebrow { color: #d9584a; }
+.tc-fl--polaroid .tc-names { color: #26221d; }
+.tc-fl--polaroid .tc-names em { color: #d9584a; }
+.tc-fl--polaroid .tc-date { color: #6f675c; }
+.tc-tape {
+  position: absolute; z-index: 4; top: 12.5%; left: 50%;
+  width: 7em; height: 1.55em;
+  transform: translateX(-50%) rotate(-3.5deg);
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, #3b7d8c 55%, #fff) 0 .5em, color-mix(in srgb, #3b7d8c 40%, #fff) .5em 1em);
+  opacity: .82; box-shadow: 0 .12em .3em rgba(0, 0, 0, .12);
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+
+/* Poster film */
+.tc-fl--film .tc-bg {
+  background:
+    radial-gradient(90% 60% at 50% 42%, color-mix(in srgb, var(--accent) 36%, transparent), transparent 70%),
+    linear-gradient(180deg, #0d0c0f 0%, #17151a 55%, #0d0c0f 100%);
+}
+.tc-fl--film .tc-frame {
+  width: 78%;
+  padding: 2.5em 1em 2.6em;
+  border-top: .1em solid color-mix(in srgb, var(--accent2) 65%, transparent);
+  border-bottom: .1em solid color-mix(in srgb, var(--accent2) 65%, transparent);
+  gap: .5em;
+}
+.tc-fl--film .tc-frame::before, .tc-fl--film .tc-frame::after {
+  content: ''; position: absolute; left: -14%; right: -14%; height: .5em;
+  background: repeating-linear-gradient(90deg, #f4efe6 0 .5em, transparent .5em 1.05em);
+  opacity: .8;
+}
+.tc-fl--film .tc-frame::before { top: -.85em; }
+.tc-fl--film .tc-frame::after { bottom: -.85em; }
+.tc-fl--film .tc-eyebrow { color: var(--accent2); letter-spacing: .4em; font-size: .5em; }
+.tc-fl--film .tc-names {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: 2.7em; line-height: .96;
+  text-transform: uppercase; letter-spacing: .04em;
+  text-shadow: 0 .06em .3em rgba(0, 0, 0, .6);
+}
+.tc-fl--film .tc-names em { font-size: .62em; color: var(--accent); margin: .04em 0; -webkit-text-stroke: 0; }
+.tc-fl--film .tc-date--long { display: none; }
+.tc-fl--film .tc-date--num { display: block; color: var(--accent2); font-weight: 700; letter-spacing: .34em; font-size: .62em; }
+.tc-fl--film .tc-date--num::before { content: '★  '; letter-spacing: 0; }
+.tc-fl--film .tc-date--num::after { content: '  ★'; letter-spacing: 0; }
+.tc-film-strip {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1.1em; z-index: 1;
+  background: linear-gradient(90deg, #d8452f, #e6b455);
+  opacity: .85; pointer-events: none;
+}
+
+/* Boarding pass */
+.tc-fl--ticket .tc-bg {
+  background:
+    radial-gradient(90% 70% at 85% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    linear-gradient(180deg, #f1f6fb 0%, #dbe9f7 100%);
+}
+.tc-fl--ticket .tc-frame {
+  width: 82%;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: .9em;
+  padding: 1.5em 1.3em 3.4em;
+  align-items: flex-start;
+  text-align: left;
+  gap: .4em;
+  box-shadow: 0 1.2em 2.6em color-mix(in srgb, var(--accent) 26%, transparent), 0 .1em .2em rgba(22, 41, 74, .1);
+  overflow: hidden;
+}
+.tc-fl--ticket .tc-frame::before {
+  content: 'BOARDING PASS  ·  MENUJU HARI BAHAGIA';
+  position: absolute; left: 0; right: 0; top: 0;
+  padding: .7em 1.15em;
+  font-size: .46em; font-weight: 700; letter-spacing: .16em;
+  background: var(--accent); color: #fff;
+}
+.tc-fl--ticket .tc-frame::after {
+  content: ''; position: absolute; left: 1.1em; right: 1.1em; bottom: 1.05em; height: 1.15em;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 .14em, transparent .14em .32em, var(--ink) .32em .52em, transparent .52em .66em);
+  opacity: .78;
+  -webkit-mask: linear-gradient(90deg, #000 0, #000 58%, transparent 58%);
+  mask: linear-gradient(90deg, #000 0, #000 58%, transparent 58%);
+}
+.tc-fl--ticket .tc-eyebrow { color: var(--accent2); margin-top: 1.5em; font-weight: 700; }
+.tc-fl--ticket .tc-names { align-items: flex-start; font-weight: 700; font-size: 1.8em; letter-spacing: -.02em; }
+.tc-fl--ticket .tc-names em { font-size: .9em; color: var(--accent); margin: 0; }
+.tc-fl--ticket .tc-date--long { display: none; }
+.tc-fl--ticket .tc-date--num {
+  display: block; color: var(--ink); font-weight: 700; letter-spacing: .12em; font-size: .56em;
+  padding-top: .8em; margin-top: .3em; border-top: .1em dashed color-mix(in srgb, var(--ink) 35%, transparent); width: 100%;
+}
+.tc-fl--ticket .tc-date--num::after { content: '  →  GATE ' attr(data-gate); }
+.tc-fl--ticket .tc-date--num::before { content: 'DEPARTURE   '; color: var(--accent); }
+.tc-ticket-cut { display: none; }
+
+/* Pemutar musik / vinyl */
+.tc-fl--vinyl .tc-bg {
+  background:
+    radial-gradient(70% 55% at 50% 38%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, #17121f 0%, #120e19 100%);
+}
+.tc-vinyl {
+  position: absolute; z-index: 1; left: 50%; top: 44%;
+  width: 19em; height: 19em; margin: -9.5em 0 0 -9.5em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--accent2) 0 1.5em, #0c0a10 1.55em 1.9em, transparent 1.95em),
+    repeating-radial-gradient(circle at 50% 50%, #0c0a10 0 .15em, #241d31 .16em .33em);
+  box-shadow: 0 0 0 .45em color-mix(in srgb, var(--accent) 45%, #15111c), 0 1.6em 3em rgba(0, 0, 0, .55);
+  animation: tcSpin 16s linear infinite;
+  pointer-events: none;
+}
+@keyframes tcSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.tc-fl--vinyl .tc-frame {
+  width: 78%;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  -webkit-backdrop-filter: blur(.5em); backdrop-filter: blur(.5em);
+  border: .1em solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 1.5em;
+  padding: 2em 1.2em 1.8em;
+  box-shadow: 0 1.4em 2.8em rgba(0, 0, 0, .45);
+  gap: .45em;
+}
+.tc-fl--vinyl .tc-eyebrow { color: var(--accent2); }
+.tc-fl--vinyl .tc-names { font-weight: 700; letter-spacing: -.02em; font-size: 1.8em; }
+.tc-fl--vinyl .tc-names em { color: var(--accent); }
+.tc-fl--vinyl .tc-date { color: var(--muted); }
+
+/* ============================================================
+   KARTU TEMA (grid di landing / toko / app)
+   ============================================================ */
+.theme-card {
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid var(--rule, #e2dbcc);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(34, 26, 21, .04);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.theme-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(34, 26, 21, .45); }
+.theme-card__thumb { position: relative; display: block; background: var(--cream-2, #f2ece3); }
+.theme-card__thumb .tcover { aspect-ratio: 4 / 5; }
+.theme-card__body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.theme-card__cat { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand, #0e621e); }
+.theme-card__name { font-family: var(--font-display, sans-serif); font-weight: 700; font-size: 18px; color: var(--ink, #191813); }
+.theme-card__desc { font-size: 13.5px; line-height: 1.45; color: var(--ink-2, #4f4b42); margin-top: 2px; flex: 1; }
+.theme-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.theme-card__price { font-weight: 800; font-size: 16px; color: var(--ink, #191813); }
+.theme-card__price small { display: block; font-weight: 500; font-size: 11px; color: var(--ink-3, #868074); }
+.theme-card__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.theme-card__actions .btn { flex: 1; justify-content: center; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-petal, .tc-lantern, .tc-vinyl, .tc-tirai, .tc-tie { animation: none !important; transition: none !important; }
+}

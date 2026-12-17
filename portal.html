@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Toko — Cuanin</title>
+  <meta name="description" content="Jelajahi toko-toko undangan digital Cuanin. Pilih tema, lihat contoh undangan, dan pesan langsung lewat WhatsApp toko.">
+  <meta name="theme-color" content="#f6f2ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e621e'/%3E%3Cpath d='M18 36V24a14 14 0 0 1 28 0v12' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M17 44h30' stroke='%23f0a92e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;600&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Serif+Display&family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Great+Vibes&family=Italiana&family=Jost:wght@300;400;500;600&family=Marcellus&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="topbar" id="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="index.html" aria-label="Cuanin — beranda">
+      <span class="brand__mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V11a7 7 0 0 1 14 0v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M4 20h16" stroke="#f0a92e" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="11" r="2" fill="#f0a92e"/></svg>
+      </span>
+      Cuan<em>in</em>
+    </a>
+    <nav class="topbar__nav" id="navMenu" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#tema">Tema</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="portal.html" aria-current="page">Portal Toko</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="btn btn--primary btn--sm" href="app.html">Masuk</a>
+    </nav>
+    <div class="topbar__actions">
+      <a class="btn btn--ghost btn--sm btn--login" href="app.html">Masuk</a>
+      <a class="btn btn--primary btn--sm btn--nav-cta" href="index.html#daftar">Buka Toko Sendiri</a>
+    </div>
+    <button class="topbar__burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+      <i data-ico="menu" data-size="20"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="ptr-hero">
+  <div class="wrap ptr-hero__grid">
+    <div class="ptr-hero__copy">
+      <span class="eyebrow">Portal Toko Cuanin</span>
+      <h1 class="h1 ptr-hero__title">Pilih toko undangan digital yang <span class="serif">pas</span> untuk acaramu.</h1>
+      <p class="lead">Semua toko di bawah ini memakai aplikasi Cuanin. Lihat contoh tema, lalu pesan langsung ke WhatsApp toko yang kamu pilih — tanpa perantara.</p>
+      <div class="ptr-search">
+        <i data-ico="search" data-size="17"></i>
+        <label class="sr-only" for="portalSearch">Cari toko</label>
+        <input id="portalSearch" type="search" placeholder="Cari nama toko atau kota…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="ptr-hero__meta">
+        <span class="ptr-hero__count" id="portalCount">Memuat toko…</span>
+        <span class="ptr-hero__note">Nikah, aqiqah, khitanan, ulang tahun, hingga tahlilan.</span>
+      </div>
+    </div>
+    <div class="ptr-hero__side">
+      <div class="ptr-hero__card">
+        <div class="ptr-hero__card-ico"><i data-ico="store" data-size="20"></i></div>
+        <b>Toko undangan digital</b>
+        <p>Setiap toko punya katalog tema dan harga sendiri. Klik toko untuk melihat contoh undangan sebelum memesan.</p>
+      </div>
+      <div class="ptr-hero__card ptr-hero__card--sun">
+        <div class="ptr-hero__card-ico"><i data-ico="wa" data-size="20"></i></div>
+        <b>Pesan lewat WhatsApp</b>
+        <p>Pesanan langsung masuk ke admin toko. Tidak ada biaya tambahan dari Cuanin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAFTAR TOKO ================= -->
+<section class="section section--tight ptr-list">
+  <div class="wrap">
+    <div class="ptr-list__head">
+      <div>
+        <h2 class="h3">Toko aktif</h2>
+        <p class="ptr-list__sub">Data langsung dari masing-masing admin toko.</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="index.html#daftar">Punya usaha? Buka tokomu <i data-ico="arrow" data-size="14"></i></a>
+    </div>
+    <div class="ptr-grid" id="portalGrid" aria-live="polite">
+      <div class="ptr-loading"><span class="ptr-spinner" aria-hidden="true"></span> Memuat daftar toko…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V11a7 7 0 0 1 14 0v8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M4 20h16" stroke="#f0a92e" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="11" r="2" fill="#f0a92e"/></svg></span>
+          Cuan<em>in</em>
+        </a>
+        <p>Portal toko undangan digital. Setiap toko dikelola adminnya sendiri dengan aplikasi Cuanin.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="index.html#tema">Galeri tema</a></li>
+          <li><a href="portal.html">Portal toko</a></li>
+          <li><a href="undangan.html?demo=sakura&jenis=nikah">Contoh undangan</a></li>
+          <li><a href="index.html#harga">Harga &amp; paket</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Mulai</h4>
+        <ul>
+          <li><a href="app.html">Masuk / daftar pelanggan</a></li>
+          <li><a href="index.html#daftar">Buka toko sendiri</a></li>
+          <li><a href="index.html#faq">Tanya jawab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="yearNow">2026</span> Cuanin. Semua hak dilindungi.</span>
+      <span>Dibangun dengan Google Sheets + GitHub Pages.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/themes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/portal.js"></script>
+</body>
+</html>
