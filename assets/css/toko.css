@@ -1,0 +1,110 @@
+/* ============================================================
+   TOKO KATALOG — etalase undangan milik penjual
+   (melanjutkan base.css + themes.css + landing.css)
+   ============================================================ */
+
+/* ---------- Hero toko ---------- */
+.store-hero {
+  position: relative; overflow: hidden;
+  padding: 54px 0 40px;
+  background:
+    radial-gradient(60% 70% at 12% 0%, rgba(240, 169, 46, .16), transparent 60%),
+    radial-gradient(55% 70% at 92% 10%, rgba(14, 98, 30, .12), transparent 60%),
+    var(--paper);
+}
+.store-hero__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.store-hero__badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 14px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--rule);
+  font-size: 12.5px; font-weight: 700; color: var(--brand); letter-spacing: .02em;
+  box-shadow: 0 6px 18px -12px rgba(34, 26, 21, .35);
+}
+.store-hero__title {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -.035em; line-height: 1.03;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  margin-top: 16px; max-width: 820px; text-wrap: balance;
+}
+.store-hero__title .serif { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--brand); letter-spacing: -.01em; }
+.store-hero__lead { margin-top: 14px; max-width: 600px; font-size: 1.06rem; line-height: 1.6; color: var(--ink-2); }
+.store-hero__lead strong { color: var(--ink); }
+.store-hero .hero__cta { justify-content: center; }
+.store-hero__stats {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px;
+  margin-top: 22px; font-size: 13.5px; font-weight: 600; color: var(--ink-2);
+}
+.store-hero__stats li { display: inline-flex; align-items: center; gap: 7px; }
+.store-hero__stats .ico { color: var(--brand); }
+
+/* Kipas cover tema */
+.store-hero__fan { display: flex; justify-content: center; align-items: flex-end; margin-top: 34px; padding-bottom: 6px; }
+.store-hero__fan-card {
+  width: 150px; flex-shrink: 0; border-radius: 16px; overflow: hidden;
+  container-type: inline-size;
+  border: 4px solid #fff; background: #fff;
+  box-shadow: 0 24px 50px -24px rgba(34, 26, 21, .55);
+  transition: transform .3s ease;
+}
+.store-hero__fan-card:nth-child(1) { transform: rotate(-8deg) translateY(14px); margin-right: -26px; }
+.store-hero__fan-card:nth-child(2) { transform: rotate(-2.5deg) translateY(0); z-index: 2; margin-right: -26px; }
+.store-hero__fan-card:nth-child(3) { transform: rotate(3.5deg) translateY(4px); z-index: 3; margin-right: -26px; }
+.store-hero__fan-card:nth-child(4) { transform: rotate(9deg) translateY(16px); }
+.store-hero__fan-card:hover { transform: translateY(-8px) rotate(0deg); z-index: 5; }
+.store-hero__fan-card .tcover { aspect-ratio: 3 / 4; }
+@media (max-width: 640px) {
+  .store-hero { padding: 34px 0 26px; }
+  .store-hero__fan-card { width: 104px; border-width: 3px; border-radius: 12px; }
+  .store-hero__fan-card:nth-child(1), .store-hero__fan-card:nth-child(2), .store-hero__fan-card:nth-child(3) { margin-right: -18px; }
+}
+
+/* ---------- Keunggulan singkat ---------- */
+.perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.perk {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: #fff; border: 1px solid var(--rule); border-radius: 18px; padding: 16px;
+}
+.perk__ico {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px;
+  display: grid; place-items: center; background: var(--brand-soft, #e5f1e7); color: var(--brand);
+}
+.perk:nth-child(2) .perk__ico { background: var(--sun-soft); color: #8a5a00; }
+.perk:nth-child(3) .perk__ico { background: #e7eefc; color: #2b56a6; }
+.perk:nth-child(4) .perk__ico { background: #fbe9e6; color: #b23a2a; }
+.perk b { display: block; font-family: var(--font-display); font-size: 15.5px; letter-spacing: -.01em; }
+.perk span { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 2px; }
+@media (max-width: 960px) { .perks { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .perks { grid-template-columns: 1fr; } }
+
+/* ---------- Ajakan buka toko sendiri ---------- */
+.shop-cta {
+  position: relative; overflow: hidden;
+  border-radius: 28px; padding: 44px 40px;
+  background: linear-gradient(135deg, #10321c 0%, #0e621e 55%, #1f7a34 100%);
+  color: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 26px; flex-wrap: wrap;
+}
+.shop-cta::after {
+  content: ''; position: absolute; right: -90px; top: -110px; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 169, 46, .38), transparent 65%); pointer-events: none;
+}
+.shop-cta__copy { max-width: 560px; position: relative; z-index: 1; }
+.shop-cta__eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); }
+.shop-cta h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; line-height: 1.06; font-size: clamp(1.5rem, 2.6vw, 2.15rem); margin-top: 8px; text-wrap: balance; }
+.shop-cta p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+.shop-cta .btn { position: relative; z-index: 1; flex-shrink: 0; }
+@media (max-width: 640px) { .shop-cta { padding: 30px 22px; } }
+
+/* ---------- Footer toko ---------- */
+.shop-foot-credit {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink-2);
+}
+.shop-foot-credit a { color: var(--brand); font-weight: 700; }
+.shop-foot-credit a:hover { text-decoration: underline; }
+
+/* ---------- Topbar toko di layar sempit ---------- */
+@media (max-width: 480px) {
+  .topbar__inner { gap: 10px; }
+  .topbar .wa-label { display: none; }
+  .topbar__actions .btn--wa { padding-inline: 12px; }
+}
